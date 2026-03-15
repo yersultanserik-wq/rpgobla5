@@ -1,0 +1,56 @@
+# RPG Design Patterns Project (HW1-HW5)
+
+This project demonstrates a progressive RPG system built with GoF design patterns in Java.
+
+## Implemented homework blocks
+
+- **HW1**: Factory Method + Abstract Factory for heroes and equipment
+- **HW2**: Builder + Prototype for enemies
+- **HW3**: Singleton + Adapter for battle orchestration
+- **HW5**: Decorator + Facade for dungeon runs
+
+## HW5 patterns
+
+### Decorator
+Runtime attack upgrades are implemented through a shared `AttackAction` abstraction.
+
+Concrete classes:
+- `BasicAttack`
+- `FireRuneDecorator`
+- `PoisonCoatingDecorator`
+- `CriticalFocusDecorator`
+
+This allows stacking upgrades in any order without creating a subclass for every combination.
+
+### Facade
+`DungeonFacade` exposes one simple dungeon API:
+
+```java
+AdventureResult result = facade.runAdventure("Shadow Crypt", hero, boss, action);
+```
+
+Internal workflow is delegated to:
+- `PreparationService`
+- `BattleService`
+- `RewardService`
+
+## Run
+
+Windows PowerShell:
+
+```powershell
+javac -d out (Get-ChildItem -Recurse -Filter *.java src | ForEach-Object { $_.FullName })
+java -cp out com.narxoz.rpg.Main
+```
+
+Bash:
+
+```bash
+javac -d out $(find src -name "*.java")
+java -cp out com.narxoz.rpg.Main
+```
+
+## UML
+
+- `uml/decorator-uml.puml`
+- `uml/facade-uml.puml`

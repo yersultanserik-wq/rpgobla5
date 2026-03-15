@@ -1,0 +1,28 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+abstract class Skill {
+  - name : String
+  - skillPower : int
+  - effectImplementor : EffectImplementor
+  + use(caster, targetNode)
+}
+
+class SingleTargetSkill
+class RaidWideSkill
+interface EffectImplementor {
+  + apply(caster, targets, skillPower)
+}
+class DirectDamageEffect
+class SplashDamageEffect
+class TrueDamageEffect
+class UnitLeaf
+
+Skill o-- EffectImplementor
+SingleTargetSkill --|> Skill
+RaidWideSkill --|> Skill
+DirectDamageEffect ..|> EffectImplementor
+SplashDamageEffect ..|> EffectImplementor
+TrueDamageEffect ..|> EffectImplementor
+Skill ..> UnitLeaf
+@enduml

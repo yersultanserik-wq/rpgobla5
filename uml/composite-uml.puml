@@ -1,0 +1,28 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+interface CombatNode {
+  + getNodeName()
+  + isAlive()
+  + getTotalHp()
+  + getAliveUnits()
+}
+
+class UnitLeaf {
+  - combatant : Combatant
+  - skill : Skill
+}
+
+class PartyComposite {
+  - children : List<CombatNode>
+  + add(node)
+  + remove(node)
+}
+
+class RaidEngine
+
+UnitLeaf ..|> CombatNode
+PartyComposite ..|> CombatNode
+PartyComposite *-- CombatNode
+RaidEngine ..> CombatNode
+@enduml
